@@ -1,7 +1,25 @@
-Express -> 서버를 관리하는 모듈
+1) Express -> 서버를 관리하는 모듈
 
 const express=require('express'); _//require() 이라는 함수를 통해 express 모듈을 불러옴_
 const app=express(); _// 이제 app이라는 변수를 통해 서버 관리 가능!_
+
+2) 포트 할당하기
+port란 해당 서버가 가지고있으면서, 접속할 수 있게 해주는 일종의 주소
+포트 번호는 '0~65535' 사이의 정수로된 임의의 숫자만 가능
+
+[example]
+const PORT = process.env.PORT || 5000;
+이러면 난 이 서버를 5000번 포트로 접근할수있음.
+
+3)서버 시작시 응답 출력받기
+app.get 함수를 사용하면됨
+
+[example]
+app.get('/', (req, res) => {
+    res.send(`Response Complete`);
+})
+
+저기 첫인자에 '/' 에는 경로들어감. 해당 경로에 들어갔을때 응답을 렌더
 
 
 
